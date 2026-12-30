@@ -75,8 +75,8 @@ DevOps engineer & Linux enthusiast.
 ## ♡ 統計 · GitHub activity
 
 <div align="center">
-  <img width="49%" src="https://raw.githubusercontent.com/fujiharuu/fujiharuu/profile-stats/stats.svg" alt="GitHub statistics" />
-  <img width="40%" src="https://raw.githubusercontent.com/fujiharuu/fujiharuu/profile-stats/top-langs.svg" alt="Most used repository languages" />
+  <img width="52%" src="https://raw.githubusercontent.com/fujiharuu/fujiharuu/profile-stats/stats.svg" alt="GitHub statistics" />
+  <img width="39.4%" src="https://raw.githubusercontent.com/fujiharuu/fujiharuu/profile-stats/top-langs.svg" alt="Most used repository languages" />
   <br />
   <img width="92%" src="https://github-readme-activity-graph.vercel.app/graph?username=fujiharuu&amp;bg_color=211C29&amp;color=EED6C3&amp;line=C883A3&amp;point=B7A1D6&amp;hide_border=true&amp;area=true&amp;area_color=C883A3" alt="Recent GitHub contribution activity" />
 </div>
