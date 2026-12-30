@@ -18,18 +18,18 @@
 ## ♡ 自己紹介 · About me
 
 <!-- Original Kasane Teto fan art; character: https://kasaneteto.jp/ -->
-<img src="./assets/teto.gif" align="right" width="36%" alt="Animated Kasane Teto fan art at a retro computer" />
+<img src="./assets/teto.gif" align="right" width="26%" alt="Animated Kasane Teto fan art at a retro computer" />
 
-```text
-╭─ haru@gentoo ~
-╰─➤ whoami
-     name   : Fujisaki Haru
-     os     : Gentoo Linux
-     likes  : low-level & math
-     study  : C, Rust, Haskell
-```
+**はじめまして、晴です！**
 
-Linux enthusiast with an interest in low-level programming, functional languages, and mathematics.
+DevOps engineer by day, Linux enthusiast by night.
+
+- 🌸 Living in the world of Gentoo
+- ♡ Exploring C, Rust and Haskell
+- ✧ Fascinated by mathematics
+- ☕ Powered by coffee and curiosity
+
+*今日もがんばろう！*
 
 <br clear="right" />
 
