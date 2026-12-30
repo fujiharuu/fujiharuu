@@ -1,0 +1,112 @@
+name: Profile Stats
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/profile-stats.yml'
+  schedule:
+    - cron: '30 3 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: profile-stats
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Generate stats card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&show_icons=true&hide_border=true&bg_color=211C29&title_color=C883A3&text_color=EED6C3&icon_color=B7A1D6&ring_color=C883A3
+          path: profile-cards/stats.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Generate top languages card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&layout=compact&hide_border=true&bg_color=211C29&title_color=C883A3&text_color=EED6C3
+          path: profile-cards/top-langs.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Validate SVG files
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          for name in ("stats", "top-langs"):
+              root = ET.parse(f"profile-cards/{name}.svg").getroot()
+              if root.tag != "{http://www.w3.org/2000/svg}svg":
+                  raise ValueError(f"{name}.svg is not an SVG")
+          PY
+
+      - name: Store generated cards
+        uses: actions/upload-artifact@v4
+        with:
+          name: profile-stats
+          path: profile-cards/*.svg
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: generate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Download generated cards
+        uses: actions/download-artifact@v4
+        with:
+          name: profile-stats
+          path: ${{ runner.temp }}/profile-stats
+
+      - name: Publish to profile-stats branch
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if git ls-remote --exit-code origin refs/heads/profile-stats; then
+            git fetch --depth=1 origin profile-stats
+            git switch -c profile-stats FETCH_HEAD
+          else
+            status=$?
+            if [[ "$status" -ne 2 ]]; then
+              exit "$status"
+            fi
+            git switch --orphan profile-stats
+          fi
+
+          cp "$RUNNER_TEMP/profile-stats/stats.svg" .
+          cp "$RUNNER_TEMP/profile-stats/top-langs.svg" .
+          git add stats.svg top-langs.svg
+
+          if git diff --cached --quiet; then
+            echo 'No changes to publish.'
+            exit 0
+          fi
+
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore: update profile statistics'
+          git push origin HEAD:refs/heads/profile-stats
