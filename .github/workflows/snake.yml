@@ -1,0 +1,74 @@
+name: Contribution Snake
+
+on:
+  schedule:
+    - cron: '20 2 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: contribution-snake
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Generate the pink contribution snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake-dark.svg?palette=github-dark&color_snake=%23ff79a8&color_dots=%231c1425,%235c3556,%239a4f85,%23c879b3,%23ffd3e8
+            dist/snake-light.svg?palette=github-light&color_snake=%23b52d70&color_dots=%23f9edf5,%23f7cce1,%23ed98c2,%23d260a0,%239d3676
+      - name: Store generated SVGs
+        uses: actions/upload-artifact@v4
+        with:
+          name: contribution-snake
+          path: dist/snake-*.svg
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: generate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Download generated SVGs
+        uses: actions/download-artifact@v4
+        with:
+          name: contribution-snake
+          path: ${{ runner.temp }}/contribution-snake
+      - name: Publish to output branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git ls-remote --exit-code origin refs/heads/output; then
+            git fetch --depth=1 origin output
+            git switch -c output FETCH_HEAD
+          else
+            status=$?
+            if [[ "$status" -ne 2 ]]; then
+              exit "$status"
+            fi
+            git switch --orphan output
+          fi
+          cp "$RUNNER_TEMP/contribution-snake/snake-dark.svg" .
+          cp "$RUNNER_TEMP/contribution-snake/snake-light.svg" .
+          git add snake-dark.svg snake-light.svg
+          if git diff --cached --quiet; then
+            echo 'No changes to publish.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore: update contribution snake'
+          git push origin HEAD:refs/heads/output
