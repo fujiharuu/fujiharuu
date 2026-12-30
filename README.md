@@ -1,5 +1,5 @@
 <div align="center">
-  <!-- Add the selected banner to assets/banner.png, then uncomment this line: <img src="./assets/banner.png" width="100%" alt="Anime banner" /> -->
+  <img src="./assets/banner.png" width="100%" alt="Retro anime illustration of a cozy Japanese apartment with a pink-haired programmer" />
 
   <h1>✦ 藤崎 晴 ✦</h1>
   <b>Fujisaki Haru · @fujiharuu</b>
@@ -7,7 +7,7 @@
   <sub>夜更かしプログラマー · Late-night programmer</sub>
   <br /><br />
 
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&amp;size=15&amp;color=FF79A8&amp;center=true&amp;vCenter=true&amp;width=440&amp;lines=Linux+%26+low-level+enthusiast;Gentoo+%E2%99%A1+systems+programming;Compiling+my+own+little+world..." alt="Linux and low-level enthusiast; Gentoo and systems programming; Compiling my own little world" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&amp;size=15&amp;color=FF79A8&amp;center=true&amp;vCenter=true&amp;width=440&amp;lines=Linux+%26+low-level+enthusiast;Gentoo+%E2%99%A1+Linux+programming;Compiling+my+own+little+world..." alt="Linux and low-level enthusiast; Gentoo and Linux programming; Compiling my own little world" />
   <br />
   <img src="https://img.shields.io/badge/OS-Gentoo-c39af6?style=flat-square&amp;logo=gentoo&amp;logoColor=white&amp;labelColor=241d2d" alt="Gentoo Linux" />
   <a href="mailto:riverwood_forgee@proton.me"><img src="https://img.shields.io/badge/contact-Proton%20Mail-ff79a8?style=flat-square&amp;logo=protonmail&amp;logoColor=white&amp;labelColor=241d2d" alt="Contact by email" /></a>
@@ -17,7 +17,8 @@
 
 ## ♡ 自己紹介 · About me
 
-<img src="./assets/typing.gif" align="right" width="36%" alt="Animated pixel-art anime girl typing at a retro computer" />
+<!-- Original Kasane Teto fan art; character: https://kasaneteto.jp/ -->
+<img src="./assets/teto.gif" align="right" width="36%" alt="Animated Kasane Teto fan art at a retro computer" />
 
 ```text
 ╭─ haru@gentoo ~
@@ -25,10 +26,10 @@
      name   : Fujisaki Haru
      os     : Gentoo Linux
      likes  : low-level & math
-     study  : C, Rust, Go
+     study  : C, Rust, Haskell
 ```
 
-I enjoy understanding what happens beneath the abstraction, building small tools, and exploring mathematics. I run Gentoo — build logs have become my bedtime reading.
+Linux enthusiast with an interest in low-level programming, functional languages, and mathematics.
 
 <br clear="right" />
 
@@ -39,19 +40,12 @@ I enjoy understanding what happens beneath the abstraction, building small tools
 <div align="center">
   <img src="https://img.shields.io/badge/C-ff79a8?style=for-the-badge&amp;logo=c&amp;logoColor=241d2d" alt="C" />
   <img src="https://img.shields.io/badge/Rust-c39af6?style=for-the-badge&amp;logo=rust&amp;logoColor=241d2d" alt="Rust" />
-  <img src="https://img.shields.io/badge/Go-ff9bbd?style=for-the-badge&amp;logo=go&amp;logoColor=241d2d" alt="Go" />
+  <img src="https://img.shields.io/badge/Haskell-ff9bbd?style=for-the-badge&amp;logo=haskell&amp;logoColor=241d2d" alt="Haskell" />
   <img src="https://img.shields.io/badge/Linux-f8cbdf?style=for-the-badge&amp;logo=linux&amp;logoColor=241d2d" alt="Linux" />
   <img src="https://img.shields.io/badge/Bash-cab3f4?style=for-the-badge&amp;logo=gnubash&amp;logoColor=241d2d" alt="Bash" />
   <img src="https://img.shields.io/badge/Git-ff79a8?style=for-the-badge&amp;logo=git&amp;logoColor=241d2d" alt="Git" />
   <img src="https://img.shields.io/badge/Kubernetes-ff9bbd?style=for-the-badge&amp;logo=kubernetes&amp;logoColor=241d2d" alt="Kubernetes" />
 </div>
-
-## ✧ クエスト · Quest log
-
-- [ ] Write a toy compiler
-- [ ] Build a tiny kernel
-- [ ] Make something with zero dependencies
-- [ ] Keep exploring mathematics
 
 <div align="center">✧ ──── ░▒▓█ ♡ █▓▒░ ──── ✧</div>
 

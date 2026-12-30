@@ -1,9 +1,21 @@
-# Installation
+# Установка оформления профиля fujiharuu
 
-Copy the contents of this folder into your public `fujiharuu/fujiharuu` profile repository, preserving `.github/workflows/snake.yml` and the `assets` folder. Commit and push to the default branch.
+1. Скачай архив в папку Downloads. В терминале macOS выполни:
 
-To generate the contribution snake, open **Actions → Contribution Snake → Run workflow** once; the SVGs are published in the `output` branch and refreshed daily. The snake image becomes available after the first successful run. No custom secret is needed. The workflow's separate publishing job needs repository contents write permission.
+```bash
+cd /Users/ffahrzeug/Documents/Github/fujiharuu
+git status
+unzip -o ~/Downloads/fujiharuu-final.zip -d .
+git add README.md INSTALL.md assets/banner.png assets/teto.gif .github/workflows/snake.yml
+git diff --cached --stat
+git commit -m "Update GitHub profile"
+git push
+```
 
-The typing text, badges, visitor counter, stats and activity graph use third-party public image services and depend on their availability. This package is configured for the current username `fujiharuu`.
+Команда unzip -o перезаписывает файлы с совпадающими именами. Если есть несохранённые изменения, сначала сохрани их или сделай отдельный коммит. Если Safari уже распаковал архив, используй исходный ZIP или скопируй содержимое распакованной папки (включая скрытую папку .github) в корень репозитория.
 
-The selectable main banner is intentionally omitted for now. When you select it, save it as `assets/banner.png` and uncomment the image line at the top of `README.md`.
+2. Открой https://github.com/fujiharuu/fujiharuu, затем вкладку Actions. Выбери Contribution Snake и нажми Run workflow. После первого успешного запуска появится ветка output с анимированными SVG. Если Actions отключены, сначала включи их.
+
+3. Проверь профиль: https://github.com/fujiharuu. Для отображения README репозиторий fujiharuu/fujiharuu должен быть публичным, а README.md — в корне основной ветки.
+
+Баннер уже подключён, ничего редактировать вручную не нужно. Статистика, счётчик, анимированный текст и значки используют сторонние сервисы; их доступность может меняться. Репозиторий-источник не был изменён при создании архива.
