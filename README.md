@@ -3,8 +3,6 @@
 
   <h1>✦ 藤崎 晴 ✦</h1>
   <b>Fujisaki Haru · @fujiharuu</b>
-  <br />
-  <sub>夜更かしプログラマー · Late-night programmer</sub>
   <br /><br />
 
   <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&amp;size=15&amp;color=C883A3&amp;center=true&amp;vCenter=true&amp;width=440&amp;lines=Linux+%26+low-level+enthusiast;Gentoo+%E2%99%A1+Linux+programming;Compiling+my+own+little+world..." alt="Linux and low-level enthusiast; Gentoo and Linux programming; Compiling my own little world" />
@@ -22,7 +20,7 @@
 
 **はじめまして、晴です！**
 
-DevOps engineer by day, Linux enthusiast by night.
+DevOps engineer & Linux enthusiast.
 
 - 🌸 Living in the world of Gentoo
 - ♡ Exploring C, Rust and Haskell
