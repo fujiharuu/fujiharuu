@@ -1,21 +1,17 @@
-# Установка оформления профиля fujiharuu
+# Обновление GitHub-профиля fujiharuu
 
-1. Скачай архив в папку Downloads. В терминале macOS выполни:
+Скачай ZIP в папку Downloads. В терминале macOS:
 
 ```bash
-cd /Users/ffahrzeug/Documents/Github/fujiharuu
+cd ~/Documents/Github/fujiharuu
 git status
-unzip -o ~/Downloads/fujiharuu-final.zip -d .
+unzip -o ~/Downloads/fujiharuu-retro.zip -d .
 git add README.md INSTALL.md assets/banner.png assets/teto.gif .github/workflows/snake.yml
 git diff --cached --stat
-git commit -m "Update GitHub profile"
-git push
+git commit -m "docs: refresh anime profile"
+git push origin main
 ```
 
-Команда unzip -o перезаписывает файлы с совпадающими именами. Если есть несохранённые изменения, сначала сохрани их или сделай отдельный коммит. Если Safari уже распаковал архив, используй исходный ZIP или скопируй содержимое распакованной папки (включая скрытую папку .github) в корень репозитория.
+Команда unzip -o перезаписывает совпадающие файлы. Если есть незакоммиченные изменения, сначала сохрани их. После push можно перезапустить Contribution Snake в Actions, чтобы обновить цвета змейки; также она обновится по расписанию.
 
-2. Открой https://github.com/fujiharuu/fujiharuu, затем вкладку Actions. Выбери Contribution Snake и нажми Run workflow. После первого успешного запуска появится ветка output с анимированными SVG. Если Actions отключены, сначала включи их.
-
-3. Проверь профиль: https://github.com/fujiharuu. Для отображения README репозиторий fujiharuu/fujiharuu должен быть публичным, а README.md — в корне основной ветки.
-
-Баннер уже подключён, ничего редактировать вручную не нужно. Статистика, счётчик, анимированный текст и значки используют сторонние сервисы; их доступность может меняться. Репозиторий-источник не был изменён при создании архива.
+В README уже подключены баннер и GIF. Для замены GIF скопируй другой вариант как assets/teto.gif и закоммить его. Никаких новых футеров в оформлении нет.

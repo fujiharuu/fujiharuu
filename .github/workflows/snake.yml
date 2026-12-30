@@ -22,8 +22,8 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/snake-dark.svg?palette=github-dark&color_snake=%23ff79a8&color_dots=%231c1425,%235c3556,%239a4f85,%23c879b3,%23ffd3e8
-            dist/snake-light.svg?palette=github-light&color_snake=%23b52d70&color_dots=%23f9edf5,%23f7cce1,%23ed98c2,%23d260a0,%239d3676
+            dist/snake-dark.svg?palette=github-dark&color_snake=%23C883A3&color_dots=%23211C29,%235B4057,%23995F7E,%23C883A3,%23F3B9C9
+            dist/snake-light.svg?palette=github-light&color_snake=%238F4268&color_dots=%23F9EFF2,%23F3D0DC,%23DDA1B9,%23C883A3,%238F4268
       - name: Store generated SVGs
         uses: actions/upload-artifact@v4
         with:
