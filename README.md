@@ -24,7 +24,8 @@ DevOps engineer & Linux enthusiast.
 
 ## ✦ 装備 · My toolkit
 
-<table width="100%">
+<div align="center">
+<table align="center" width="100%">
   <tr>
     <td width="50%" align="center" valign="top">
       <b>Programming languages</b><br /><br />
@@ -54,6 +55,7 @@ DevOps engineer & Linux enthusiast.
     </td>
   </tr>
 </table>
+</div>
 
 ## ♡ 統計 · GitHub activity
 
